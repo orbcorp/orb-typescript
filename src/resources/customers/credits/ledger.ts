@@ -1046,6 +1046,12 @@ export declare namespace LedgerCreateEntryParams {
       net_terms?: number | null;
 
       /**
+       * An optional external ID to associate with the payment. Only applicable when
+       * `mark_as_paid` is true.
+       */
+      payment_external_id?: string | null;
+
+      /**
        * If true, the new credit block will require that the corresponding invoice is
        * paid before it can be drawn down from.
        */
@@ -1348,6 +1354,12 @@ export declare namespace LedgerCreateEntryByExternalIDParams {
        * `net_terms` or `custom_due_date`, but not both.
        */
       net_terms?: number | null;
+
+      /**
+       * An optional external ID to associate with the payment. Only applicable when
+       * `mark_as_paid` is true.
+       */
+      payment_external_id?: string | null;
 
       /**
        * If true, the new credit block will require that the corresponding invoice is
