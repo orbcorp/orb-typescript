@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.48.0](https://github.com/orbcorp/orb-typescript/compare/v6.47.0...v6.48.0) (2026-12-04)
+
+
+### Features
+
+* **api:** add optional payment_external_id to add-credits invoice settings ([68a0e60](https://github.com/orbcorp/orb-typescript/commit/68a0e6027d2e707e2df5d04244197107d6a0156a))
+
 ## [6.47.0](https://github.com/orbcorp/orb-typescript/compare/v6.46.0...v6.47.0) (2026-11-26)
 
 
