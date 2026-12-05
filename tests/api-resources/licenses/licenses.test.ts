@@ -10,7 +10,7 @@ const client = new Orb({
 describe('resource licenses', () => {
   test('create: only required params', async () => {
     const responsePromise = client.licenses.create({
-      external_license_id: 'external_license_id',
+      external_license_id: 'x',
       license_type_id: 'license_type_id',
       subscription_id: 'subscription_id',
     });
@@ -25,7 +25,7 @@ describe('resource licenses', () => {
 
   test('create: required and optional params', async () => {
     const response = await client.licenses.create({
-      external_license_id: 'external_license_id',
+      external_license_id: 'x',
       license_type_id: 'license_type_id',
       subscription_id: 'subscription_id',
       end_date: '2026-01-27',

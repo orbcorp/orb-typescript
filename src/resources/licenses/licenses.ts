@@ -36,7 +36,7 @@ export class Licenses extends APIResource {
    * @example
    * ```ts
    * const license = await client.licenses.create({
-   *   external_license_id: 'external_license_id',
+   *   external_license_id: 'x',
    *   license_type_id: 'license_type_id',
    *   subscription_id: 'subscription_id',
    * });
