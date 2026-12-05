@@ -212,6 +212,8 @@ import {
   Events,
 } from './resources/events/events';
 import {
+  LicenseBulkSetStateParams,
+  LicenseBulkSetStateResponse,
   LicenseCreateParams,
   LicenseCreateResponse,
   LicenseDeactivateParams,
@@ -1589,11 +1591,13 @@ export declare namespace Orb {
     type LicenseCreateResponse as LicenseCreateResponse,
     type LicenseRetrieveResponse as LicenseRetrieveResponse,
     type LicenseListResponse as LicenseListResponse,
+    type LicenseBulkSetStateResponse as LicenseBulkSetStateResponse,
     type LicenseDeactivateResponse as LicenseDeactivateResponse,
     type LicenseRetrieveByExternalIDResponse as LicenseRetrieveByExternalIDResponse,
     type LicenseListResponsesPage as LicenseListResponsesPage,
     type LicenseCreateParams as LicenseCreateParams,
     type LicenseListParams as LicenseListParams,
+    type LicenseBulkSetStateParams as LicenseBulkSetStateParams,
     type LicenseDeactivateParams as LicenseDeactivateParams,
     type LicenseRetrieveByExternalIDParams as LicenseRetrieveByExternalIDParams,
   };

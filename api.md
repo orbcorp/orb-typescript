@@ -920,6 +920,7 @@ Types:
 - <code><a href="./src/resources/licenses/licenses.ts">LicenseCreateResponse</a></code>
 - <code><a href="./src/resources/licenses/licenses.ts">LicenseRetrieveResponse</a></code>
 - <code><a href="./src/resources/licenses/licenses.ts">LicenseListResponse</a></code>
+- <code><a href="./src/resources/licenses/licenses.ts">LicenseBulkSetStateResponse</a></code>
 - <code><a href="./src/resources/licenses/licenses.ts">LicenseDeactivateResponse</a></code>
 - <code><a href="./src/resources/licenses/licenses.ts">LicenseRetrieveByExternalIDResponse</a></code>
 
@@ -928,6 +929,7 @@ Methods:
 - <code title="post /licenses">client.licenses.<a href="./src/resources/licenses/licenses.ts">create</a>({ ...params }) -> LicenseCreateResponse</code>
 - <code title="get /licenses/{license_id}">client.licenses.<a href="./src/resources/licenses/licenses.ts">retrieve</a>(licenseID) -> LicenseRetrieveResponse</code>
 - <code title="get /licenses">client.licenses.<a href="./src/resources/licenses/licenses.ts">list</a>({ ...params }) -> LicenseListResponsesPage</code>
+- <code title="post /licenses/bulk">client.licenses.<a href="./src/resources/licenses/licenses.ts">bulkSetState</a>({ ...params }) -> LicenseBulkSetStateResponse</code>
 - <code title="post /licenses/{license_id}/deactivate">client.licenses.<a href="./src/resources/licenses/licenses.ts">deactivate</a>(licenseID, { ...params }) -> LicenseDeactivateResponse</code>
 - <code title="get /licenses/external_license_id/{external_license_id}">client.licenses.<a href="./src/resources/licenses/licenses.ts">retrieveByExternalID</a>(externalLicenseID, { ...params }) -> LicenseRetrieveByExternalIDResponse</code>
 

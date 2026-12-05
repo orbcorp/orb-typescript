@@ -81,6 +81,40 @@ export class Licenses extends APIResource {
   }
 
   /**
+   * This endpoint sets many licenses on a subscription active or inactive in one
+   * request, 100 at most by default.
+   *
+   * Each operation names a license and the state it should end up in. A license
+   * already in that state is left `unchanged`, so a request can be repeated safely.
+   * The request is all or nothing: if any operation is invalid, nothing is written
+   * and the error lists every invalid operation.
+   *
+   * Setting a license's state replaces what was scheduled for it. Activating cancels
+   * later licenses scheduled for the same external id, and deactivating cancels the
+   * ones that would start on or after the deactivation date.
+   *
+   * @example
+   * ```ts
+   * const response = await client.licenses.bulkSetState({
+   *   operations: [
+   *     {
+   *       active: true,
+   *       external_license_id: 'x',
+   *       license_type_id: 'license_type_id',
+   *     },
+   *   ],
+   *   subscription_id: 'subscription_id',
+   * });
+   * ```
+   */
+  bulkSetState(
+    body: LicenseBulkSetStateParams,
+    options?: RequestOptions,
+  ): APIPromise<LicenseBulkSetStateResponse> {
+    return this._client.post('/licenses/bulk', { body, ...options });
+  }
+
+  /**
    * This endpoint is used to deactivate an existing license.
    *
    * If an end date is provided, the license will be deactivated at the **start** of
@@ -175,6 +209,51 @@ export interface LicenseListResponse {
   subscription_id: string;
 }
 
+export interface LicenseBulkSetStateResponse {
+  /**
+   * One result per operation, in request order.
+   */
+  data: Array<LicenseBulkSetStateResponse.Data>;
+}
+
+export namespace LicenseBulkSetStateResponse {
+  export interface Data {
+    external_license_id: string;
+
+    /**
+     * Null when no license exists for this external id, or when the operation only
+     * cancelled unstarted licenses.
+     */
+    license: Data.License | null;
+
+    license_type_id: string;
+
+    result: 'created' | 'reactivated' | 'deactivated' | 'unchanged';
+  }
+
+  export namespace Data {
+    /**
+     * Null when no license exists for this external id, or when the operation only
+     * cancelled unstarted licenses.
+     */
+    export interface License {
+      id: string;
+
+      end_date: string | null;
+
+      external_license_id: string;
+
+      license_type_id: string;
+
+      start_date: string;
+
+      status: 'active' | 'inactive';
+
+      subscription_id: string;
+    }
+  }
+}
+
 export interface LicenseDeactivateResponse {
   id: string;
 
@@ -240,6 +319,39 @@ export interface LicenseListParams extends PageParams {
   status?: 'active' | 'inactive' | null;
 }
 
+export interface LicenseBulkSetStateParams {
+  /**
+   * The licenses to set active or inactive, 100 at most by default. A license can
+   * appear only once.
+   */
+  operations: Array<LicenseBulkSetStateParams.Operation>;
+
+  subscription_id: string;
+}
+
+export namespace LicenseBulkSetStateParams {
+  export interface Operation {
+    /**
+     * The state the license should end up in.
+     */
+    active: boolean;
+
+    /**
+     * The external identifier for the license.
+     */
+    external_license_id: string;
+
+    license_type_id: string;
+
+    /**
+     * When the change takes effect, at the start of this date in the customer's
+     * timezone. Defaults to today for an activation and tomorrow for a deactivation. A
+     * deactivation date of today or earlier means tomorrow.
+     */
+    date?: string | null;
+  }
+}
+
 export interface LicenseDeactivateParams {
   /**
    * The date to deactivate the license. If not provided, defaults to end of day
@@ -268,11 +380,13 @@ export declare namespace Licenses {
     type LicenseCreateResponse as LicenseCreateResponse,
     type LicenseRetrieveResponse as LicenseRetrieveResponse,
     type LicenseListResponse as LicenseListResponse,
+    type LicenseBulkSetStateResponse as LicenseBulkSetStateResponse,
     type LicenseDeactivateResponse as LicenseDeactivateResponse,
     type LicenseRetrieveByExternalIDResponse as LicenseRetrieveByExternalIDResponse,
     type LicenseListResponsesPage as LicenseListResponsesPage,
     type LicenseCreateParams as LicenseCreateParams,
     type LicenseListParams as LicenseListParams,
+    type LicenseBulkSetStateParams as LicenseBulkSetStateParams,
     type LicenseDeactivateParams as LicenseDeactivateParams,
     type LicenseRetrieveByExternalIDParams as LicenseRetrieveByExternalIDParams,
   };
