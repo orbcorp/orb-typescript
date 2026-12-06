@@ -1,5 +1,13 @@
 # Changelog
 
+## [6.49.0](https://github.com/orbcorp/orb-typescript/compare/v6.48.0...v6.49.0) (2026-12-06)
+
+
+### Features
+
+* **api:** add bulk endpoint to set license states active or inactive ([5e345ad](https://github.com/orbcorp/orb-typescript/commit/5e345ad746484d76119dbb0e1c1992f4a2c2ef88))
+* **api:** api update ([5e345ad](https://github.com/orbcorp/orb-typescript/commit/5e345ad746484d76119dbb0e1c1992f4a2c2ef88))
+
 ## [6.48.0](https://github.com/orbcorp/orb-typescript/compare/v6.47.0...v6.48.0) (2026-12-04)
 
 
