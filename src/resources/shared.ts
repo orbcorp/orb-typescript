@@ -548,6 +548,12 @@ export namespace ChangedSubscriptionResources {
     customer_tax_id: Shared.CustomerTaxID | null;
 
     /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
+
+    /**
      * @deprecated This field is deprecated in favor of `discounts`. If a `discounts`
      * list is provided, the first discount in the list will be returned. If the list
      * is empty, `None` will be returned.
@@ -2033,6 +2039,12 @@ export interface Invoice {
    * | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
    */
   customer_tax_id: CustomerTaxID | null;
+
+  /**
+   * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+   * code.
+   */
+  customer_tax_ids: Array<CustomerTaxID>;
 
   /**
    * @deprecated This field is deprecated in favor of `discounts`. If a `discounts`

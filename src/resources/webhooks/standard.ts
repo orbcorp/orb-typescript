@@ -2576,6 +2576,8 @@ export namespace CustomerEditedStandardWebhookEvent {
        * | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
        */
       tax_id?: Shared.CustomerTaxID | null;
+
+      tax_ids?: Array<Shared.CustomerTaxID> | null;
     }
   }
 }
@@ -3011,6 +3013,12 @@ export namespace InvoiceAccountingSyncFailedStandardWebhookEvent {
      * | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
      */
     customer_tax_id: Shared.CustomerTaxID | null;
+
+    /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
 
     /**
      * When the invoice payment is due. The due date is null if the invoice is not yet
@@ -3569,6 +3577,12 @@ export namespace InvoiceAccountingSyncSucceededStandardWebhookEvent {
      * | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
      */
     customer_tax_id: Shared.CustomerTaxID | null;
+
+    /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
 
     /**
      * When the invoice payment is due. The due date is null if the invoice is not yet
@@ -4257,6 +4271,12 @@ export namespace InvoiceDunningScheduleCreatedStandardWebhookEvent {
     customer_tax_id: Shared.CustomerTaxID | null;
 
     /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
+
+    /**
      * When the invoice payment is due. The due date is null if the invoice is not yet
      * finalized.
      */
@@ -4823,6 +4843,12 @@ export namespace InvoiceDunningScheduleEndedStandardWebhookEvent {
     customer_tax_id: Shared.CustomerTaxID | null;
 
     /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
+
+    /**
      * When the invoice payment is due. The due date is null if the invoice is not yet
      * finalized.
      */
@@ -5385,6 +5411,12 @@ export namespace InvoiceDunningScheduleResetStandardWebhookEvent {
      * | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
      */
     customer_tax_id: Shared.CustomerTaxID | null;
+
+    /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
 
     /**
      * When the invoice payment is due. The due date is null if the invoice is not yet
@@ -5963,6 +5995,12 @@ export namespace InvoiceDunningScheduleStepExecutedStandardWebhookEvent {
     customer_tax_id: Shared.CustomerTaxID | null;
 
     /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
+
+    /**
      * When the invoice payment is due. The due date is null if the invoice is not yet
      * finalized.
      */
@@ -6509,6 +6547,12 @@ export namespace InvoiceEditedStandardWebhookEvent {
      * | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
      */
     customer_tax_id: Shared.CustomerTaxID | null;
+
+    /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
 
     /**
      * When the invoice payment is due. The due date is null if the invoice is not yet
@@ -7330,6 +7374,12 @@ export namespace InvoiceIssueFailedStandardWebhookEvent {
     customer_tax_id: Shared.CustomerTaxID | null;
 
     /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
+
+    /**
      * When the invoice payment is due. The due date is null if the invoice is not yet
      * finalized.
      */
@@ -7856,6 +7906,12 @@ export namespace InvoiceIssuedStandardWebhookEvent {
      * | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
      */
     customer_tax_id: Shared.CustomerTaxID | null;
+
+    /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
 
     /**
      * When the invoice payment is due. The due date is null if the invoice is not yet
@@ -8387,6 +8443,12 @@ export namespace InvoiceIssuedSummaryStandardWebhookEvent {
     customer_tax_id: Shared.CustomerTaxID | null;
 
     /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
+
+    /**
      * When the invoice payment is due. The due date is null if the invoice is not yet
      * finalized.
      */
@@ -8913,6 +8975,12 @@ export namespace InvoiceManuallyMarkedAsPaidStandardWebhookEvent {
      * | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
      */
     customer_tax_id: Shared.CustomerTaxID | null;
+
+    /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
 
     /**
      * When the invoice payment is due. The due date is null if the invoice is not yet
@@ -9447,6 +9515,12 @@ export namespace InvoiceManuallyMarkedAsVoidStandardWebhookEvent {
     customer_tax_id: Shared.CustomerTaxID | null;
 
     /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
+
+    /**
      * When the invoice payment is due. The due date is null if the invoice is not yet
      * finalized.
      */
@@ -9970,6 +10044,12 @@ export namespace InvoicePaymentFailedStandardWebhookEvent {
      * | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
      */
     customer_tax_id: Shared.CustomerTaxID | null;
+
+    /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
 
     /**
      * When the invoice payment is due. The due date is null if the invoice is not yet
@@ -10504,6 +10584,12 @@ export namespace InvoicePaymentProcessingStandardWebhookEvent {
     customer_tax_id: Shared.CustomerTaxID | null;
 
     /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
+
+    /**
      * When the invoice payment is due. The due date is null if the invoice is not yet
      * finalized.
      */
@@ -11036,6 +11122,12 @@ export namespace InvoicePaymentSucceededStandardWebhookEvent {
      * | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
      */
     customer_tax_id: Shared.CustomerTaxID | null;
+
+    /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
 
     /**
      * When the invoice payment is due. The due date is null if the invoice is not yet
@@ -11575,6 +11667,12 @@ export namespace InvoiceSyncFailedStandardWebhookEvent {
     customer_tax_id: Shared.CustomerTaxID | null;
 
     /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
+
+    /**
      * When the invoice payment is due. The due date is null if the invoice is not yet
      * finalized.
      */
@@ -12105,6 +12203,12 @@ export namespace InvoiceSyncSucceededStandardWebhookEvent {
     customer_tax_id: Shared.CustomerTaxID | null;
 
     /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
+
+    /**
      * When the invoice payment is due. The due date is null if the invoice is not yet
      * finalized.
      */
@@ -12633,6 +12737,12 @@ export namespace InvoiceUndoMarkAsPaidStandardWebhookEvent {
      * | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
      */
     customer_tax_id: Shared.CustomerTaxID | null;
+
+    /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
 
     /**
      * When the invoice payment is due. The due date is null if the invoice is not yet
@@ -13842,6 +13952,12 @@ export namespace SalesOrderAccountingSyncFailedStandardWebhookEvent {
     customer_tax_id: Shared.CustomerTaxID | null;
 
     /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
+
+    /**
      * When the invoice payment is due. The due date is null if the invoice is not yet
      * finalized.
      */
@@ -14398,6 +14514,12 @@ export namespace SalesOrderAccountingSyncSucceededStandardWebhookEvent {
      * | Zimbabwe               | `zw_tin`     | Zimbabwe Tax Identification Number                                                                      |
      */
     customer_tax_id: Shared.CustomerTaxID | null;
+
+    /**
+     * Every customer tax ID on the invoice. `customer_tax_id` is the first of these by
+     * code.
+     */
+    customer_tax_ids: Array<Shared.CustomerTaxID>;
 
     /**
      * When the invoice payment is due. The due date is null if the invoice is not yet

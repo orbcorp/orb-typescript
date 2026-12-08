@@ -75,6 +75,13 @@ describe('resource customers', () => {
         type: 'ad_nrt',
         value: 'value',
       },
+      tax_ids: [
+        {
+          country: 'AD',
+          type: 'ad_nrt',
+          value: 'value',
+        },
+      ],
       timezone: 'timezone',
     });
   });
