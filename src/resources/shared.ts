@@ -3144,6 +3144,12 @@ export interface MonetaryMinimumAdjustment {
    * of the replaced adjustment in plan version migrations.
    */
   replaces_adjustment_id: string | null;
+
+  /**
+   * If true, the minimum amount is prorated for partial billing periods. If false,
+   * the full minimum amount is enforced in every billing period it applies to.
+   */
+  prorated?: boolean;
 }
 
 export namespace MonetaryMinimumAdjustment {
@@ -6872,6 +6878,13 @@ export interface NewMinimum {
    * If set, only prices of the specified type will have the adjustment applied.
    */
   price_type?: 'usage' | 'fixed_in_advance' | 'fixed_in_arrears' | 'fixed' | 'in_arrears' | null;
+
+  /**
+   * If true, the minimum amount is prorated for partial billing periods. If false,
+   * the full minimum amount is enforced in every billing period it applies to.
+   * Defaults to true.
+   */
+  prorated?: boolean;
 }
 
 export namespace NewMinimum {
@@ -10687,6 +10700,12 @@ export interface PlanPhaseMinimumAdjustment {
    * of the replaced adjustment in plan version migrations.
    */
   replaces_adjustment_id: string | null;
+
+  /**
+   * If true, the minimum amount is prorated for partial billing periods. If false,
+   * the full minimum amount is enforced in every billing period it applies to.
+   */
+  prorated?: boolean;
 }
 
 export namespace PlanPhaseMinimumAdjustment {
