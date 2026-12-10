@@ -560,6 +560,13 @@ export namespace AffectedBlock {
 export interface AmendmentLedgerEntry {
   id: string;
 
+  /**
+   * The dashboard user or API key that performed the ledger operation, discriminated
+   * by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+   * usage deduction, expiration, top-up, or commitment true-up.
+   */
+  actor: AmendmentLedgerEntry.LedgerEntryUserActor | AmendmentLedgerEntry.LedgerEntryAPIKeyActor | null;
+
   amount: number;
 
   created_at: string;
@@ -591,8 +598,54 @@ export interface AmendmentLedgerEntry {
   starting_balance: number;
 }
 
+export namespace AmendmentLedgerEntry {
+  export interface LedgerEntryUserActor {
+    /**
+     * The ID of the dashboard user.
+     */
+    id: string;
+
+    /**
+     * The user's email address. Null when the action was taken by Orb support or no
+     * email is on record.
+     */
+    email: string | null;
+
+    /**
+     * The user's name, or `Orb Support` when the action was taken by Orb support.
+     */
+    name: string | null;
+
+    type: 'user';
+  }
+
+  export interface LedgerEntryAPIKeyActor {
+    /**
+     * The ID of the API key.
+     */
+    id: string;
+
+    /**
+     * The name given to the API key. Unchanged if the key has since been revoked.
+     */
+    name: string | null;
+
+    type: 'api_key';
+  }
+}
+
 export interface CreditBlockExpiryLedgerEntry {
   id: string;
+
+  /**
+   * The dashboard user or API key that performed the ledger operation, discriminated
+   * by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+   * usage deduction, expiration, top-up, or commitment true-up.
+   */
+  actor:
+    | CreditBlockExpiryLedgerEntry.LedgerEntryUserActor
+    | CreditBlockExpiryLedgerEntry.LedgerEntryAPIKeyActor
+    | null;
 
   amount: number;
 
@@ -625,8 +678,51 @@ export interface CreditBlockExpiryLedgerEntry {
   starting_balance: number;
 }
 
+export namespace CreditBlockExpiryLedgerEntry {
+  export interface LedgerEntryUserActor {
+    /**
+     * The ID of the dashboard user.
+     */
+    id: string;
+
+    /**
+     * The user's email address. Null when the action was taken by Orb support or no
+     * email is on record.
+     */
+    email: string | null;
+
+    /**
+     * The user's name, or `Orb Support` when the action was taken by Orb support.
+     */
+    name: string | null;
+
+    type: 'user';
+  }
+
+  export interface LedgerEntryAPIKeyActor {
+    /**
+     * The ID of the API key.
+     */
+    id: string;
+
+    /**
+     * The name given to the API key. Unchanged if the key has since been revoked.
+     */
+    name: string | null;
+
+    type: 'api_key';
+  }
+}
+
 export interface DecrementLedgerEntry {
   id: string;
+
+  /**
+   * The dashboard user or API key that performed the ledger operation, discriminated
+   * by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+   * usage deduction, expiration, top-up, or commitment true-up.
+   */
+  actor: DecrementLedgerEntry.LedgerEntryUserActor | DecrementLedgerEntry.LedgerEntryAPIKeyActor | null;
 
   amount: number;
 
@@ -669,8 +765,54 @@ export interface DecrementLedgerEntry {
   price_id?: string | null;
 }
 
+export namespace DecrementLedgerEntry {
+  export interface LedgerEntryUserActor {
+    /**
+     * The ID of the dashboard user.
+     */
+    id: string;
+
+    /**
+     * The user's email address. Null when the action was taken by Orb support or no
+     * email is on record.
+     */
+    email: string | null;
+
+    /**
+     * The user's name, or `Orb Support` when the action was taken by Orb support.
+     */
+    name: string | null;
+
+    type: 'user';
+  }
+
+  export interface LedgerEntryAPIKeyActor {
+    /**
+     * The ID of the API key.
+     */
+    id: string;
+
+    /**
+     * The name given to the API key. Unchanged if the key has since been revoked.
+     */
+    name: string | null;
+
+    type: 'api_key';
+  }
+}
+
 export interface ExpirationChangeLedgerEntry {
   id: string;
+
+  /**
+   * The dashboard user or API key that performed the ledger operation, discriminated
+   * by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+   * usage deduction, expiration, top-up, or commitment true-up.
+   */
+  actor:
+    | ExpirationChangeLedgerEntry.LedgerEntryUserActor
+    | ExpirationChangeLedgerEntry.LedgerEntryAPIKeyActor
+    | null;
 
   amount: number;
 
@@ -705,8 +847,51 @@ export interface ExpirationChangeLedgerEntry {
   starting_balance: number;
 }
 
+export namespace ExpirationChangeLedgerEntry {
+  export interface LedgerEntryUserActor {
+    /**
+     * The ID of the dashboard user.
+     */
+    id: string;
+
+    /**
+     * The user's email address. Null when the action was taken by Orb support or no
+     * email is on record.
+     */
+    email: string | null;
+
+    /**
+     * The user's name, or `Orb Support` when the action was taken by Orb support.
+     */
+    name: string | null;
+
+    type: 'user';
+  }
+
+  export interface LedgerEntryAPIKeyActor {
+    /**
+     * The ID of the API key.
+     */
+    id: string;
+
+    /**
+     * The name given to the API key. Unchanged if the key has since been revoked.
+     */
+    name: string | null;
+
+    type: 'api_key';
+  }
+}
+
 export interface IncrementLedgerEntry {
   id: string;
+
+  /**
+   * The dashboard user or API key that performed the ledger operation, discriminated
+   * by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+   * usage deduction, expiration, top-up, or commitment true-up.
+   */
+  actor: IncrementLedgerEntry.LedgerEntryUserActor | IncrementLedgerEntry.LedgerEntryAPIKeyActor | null;
 
   amount: number;
 
@@ -744,8 +929,54 @@ export interface IncrementLedgerEntry {
   created_invoices?: Array<Shared.Invoice> | null;
 }
 
+export namespace IncrementLedgerEntry {
+  export interface LedgerEntryUserActor {
+    /**
+     * The ID of the dashboard user.
+     */
+    id: string;
+
+    /**
+     * The user's email address. Null when the action was taken by Orb support or no
+     * email is on record.
+     */
+    email: string | null;
+
+    /**
+     * The user's name, or `Orb Support` when the action was taken by Orb support.
+     */
+    name: string | null;
+
+    type: 'user';
+  }
+
+  export interface LedgerEntryAPIKeyActor {
+    /**
+     * The ID of the API key.
+     */
+    id: string;
+
+    /**
+     * The name given to the API key. Unchanged if the key has since been revoked.
+     */
+    name: string | null;
+
+    type: 'api_key';
+  }
+}
+
 export interface VoidInitiatedLedgerEntry {
   id: string;
+
+  /**
+   * The dashboard user or API key that performed the ledger operation, discriminated
+   * by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+   * usage deduction, expiration, top-up, or commitment true-up.
+   */
+  actor:
+    | VoidInitiatedLedgerEntry.LedgerEntryUserActor
+    | VoidInitiatedLedgerEntry.LedgerEntryAPIKeyActor
+    | null;
 
   amount: number;
 
@@ -784,8 +1015,51 @@ export interface VoidInitiatedLedgerEntry {
   void_reason: string | null;
 }
 
+export namespace VoidInitiatedLedgerEntry {
+  export interface LedgerEntryUserActor {
+    /**
+     * The ID of the dashboard user.
+     */
+    id: string;
+
+    /**
+     * The user's email address. Null when the action was taken by Orb support or no
+     * email is on record.
+     */
+    email: string | null;
+
+    /**
+     * The user's name, or `Orb Support` when the action was taken by Orb support.
+     */
+    name: string | null;
+
+    type: 'user';
+  }
+
+  export interface LedgerEntryAPIKeyActor {
+    /**
+     * The ID of the API key.
+     */
+    id: string;
+
+    /**
+     * The name given to the API key. Unchanged if the key has since been revoked.
+     */
+    name: string | null;
+
+    type: 'api_key';
+  }
+}
+
 export interface VoidLedgerEntry {
   id: string;
+
+  /**
+   * The dashboard user or API key that performed the ledger operation, discriminated
+   * by `type`. Null when Orb performed it, such as a scheduled credit allocation,
+   * usage deduction, expiration, top-up, or commitment true-up.
+   */
+  actor: VoidLedgerEntry.LedgerEntryUserActor | VoidLedgerEntry.LedgerEntryAPIKeyActor | null;
 
   amount: number;
 
@@ -820,6 +1094,42 @@ export interface VoidLedgerEntry {
   void_amount: number;
 
   void_reason: string | null;
+}
+
+export namespace VoidLedgerEntry {
+  export interface LedgerEntryUserActor {
+    /**
+     * The ID of the dashboard user.
+     */
+    id: string;
+
+    /**
+     * The user's email address. Null when the action was taken by Orb support or no
+     * email is on record.
+     */
+    email: string | null;
+
+    /**
+     * The user's name, or `Orb Support` when the action was taken by Orb support.
+     */
+    name: string | null;
+
+    type: 'user';
+  }
+
+  export interface LedgerEntryAPIKeyActor {
+    /**
+     * The ID of the API key.
+     */
+    id: string;
+
+    /**
+     * The name given to the API key. Unchanged if the key has since been revoked.
+     */
+    name: string | null;
+
+    type: 'api_key';
+  }
 }
 
 /**
