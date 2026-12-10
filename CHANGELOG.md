@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.51.0](https://github.com/orbcorp/orb-typescript/compare/v6.50.0...v6.51.0) (2026-12-10)
+
+
+### Features
+
+* **api:** Add prorated option to minimum adjustments ([639a022](https://github.com/orbcorp/orb-typescript/commit/639a02259a11e42e5d815e55ac4701bc69b31669))
+
 ## [6.50.0](https://github.com/orbcorp/orb-typescript/compare/v6.49.0...v6.50.0) (2026-12-09)
 
 
