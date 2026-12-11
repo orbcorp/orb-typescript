@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.52.0](https://github.com/orbcorp/orb-typescript/compare/v6.51.0...v6.52.0) (2026-12-11)
+
+
+### Features
+
+* **api:** add actor field to credit ledger entries ([f03d294](https://github.com/orbcorp/orb-typescript/commit/f03d294abc917ddafe3ea72da5311e091648502b))
+
 ## [6.51.0](https://github.com/orbcorp/orb-typescript/compare/v6.50.0...v6.51.0) (2026-12-10)
 
 
