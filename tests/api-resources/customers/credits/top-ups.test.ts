@@ -59,7 +59,11 @@ describe('resource topUps', () => {
     await expect(
       client.customers.credits.topUps.list(
         'customer_id',
-        { cursor: 'cursor', limit: 1 },
+        {
+          cursor: 'cursor',
+          include_inactive: true,
+          limit: 1,
+        },
         { path: '/_stainless_unknown_path' },
       ),
     ).rejects.toThrow(Orb.NotFoundError);
@@ -154,7 +158,11 @@ describe('resource topUps', () => {
     await expect(
       client.customers.credits.topUps.listByExternalID(
         'external_customer_id',
-        { cursor: 'cursor', limit: 1 },
+        {
+          cursor: 'cursor',
+          include_inactive: true,
+          limit: 1,
+        },
         { path: '/_stainless_unknown_path' },
       ),
     ).rejects.toThrow(Orb.NotFoundError);

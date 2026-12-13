@@ -29,10 +29,13 @@ export class TopUps extends APIResource {
   }
 
   /**
-   * This endpoint returns a list of a customer's active top-ups; a top-up that has
-   * been deactivated is not included. While a top-up is active, the customer's
-   * balance is increased by the top-up amount whenever it falls to the top-up's
-   * threshold.
+   * This endpoint returns a list of a customer's active top-ups. While a top-up is
+   * active, the customer's balance is increased by the top-up amount whenever it
+   * falls to the top-up's threshold.
+   *
+   * Top-ups that were deactivated or replaced by a newer top-up are only included
+   * when `include_inactive` is true. Results are ordered by creation time, newest
+   * first.
    *
    * The response also includes pagination_metadata, which lets the caller retrieve
    * the next page of results if they exist.
@@ -97,10 +100,13 @@ export class TopUps extends APIResource {
   }
 
   /**
-   * This endpoint returns a list of a customer's active top-ups; a top-up that has
-   * been deactivated is not included. While a top-up is active, the customer's
-   * balance is increased by the top-up amount whenever it falls to the top-up's
-   * threshold.
+   * This endpoint returns a list of a customer's active top-ups. While a top-up is
+   * active, the customer's balance is increased by the top-up amount whenever it
+   * falls to the top-up's threshold.
+   *
+   * Top-ups that were deactivated or replaced by a newer top-up are only included
+   * when `include_inactive` is true. Results are ordered by creation time, newest
+   * first.
    *
    * The response also includes pagination_metadata, which lets the caller retrieve
    * the next page of results if they exist.
@@ -156,9 +162,20 @@ export interface TopUpCreateResponse {
   id: string;
 
   /**
+   * Whether the top-up is active. A top-up stops being active when it is deactivated
+   * or replaced by a new top-up in the same currency.
+   */
+  active: boolean;
+
+  /**
    * The amount to increment when the threshold is reached.
    */
   amount: string;
+
+  /**
+   * The creation time of the top-up in Orb.
+   */
+  created_at: string;
 
   /**
    * The currency or custom pricing unit to use for this top-up. If this is a
@@ -198,9 +215,20 @@ export interface TopUpListResponse {
   id: string;
 
   /**
+   * Whether the top-up is active. A top-up stops being active when it is deactivated
+   * or replaced by a new top-up in the same currency.
+   */
+  active: boolean;
+
+  /**
    * The amount to increment when the threshold is reached.
    */
   amount: string;
+
+  /**
+   * The creation time of the top-up in Orb.
+   */
+  created_at: string;
 
   /**
    * The currency or custom pricing unit to use for this top-up. If this is a
@@ -240,9 +268,20 @@ export interface TopUpCreateByExternalIDResponse {
   id: string;
 
   /**
+   * Whether the top-up is active. A top-up stops being active when it is deactivated
+   * or replaced by a new top-up in the same currency.
+   */
+  active: boolean;
+
+  /**
    * The amount to increment when the threshold is reached.
    */
   amount: string;
+
+  /**
+   * The creation time of the top-up in Orb.
+   */
+  created_at: string;
 
   /**
    * The currency or custom pricing unit to use for this top-up. If this is a
@@ -282,9 +321,20 @@ export interface TopUpListByExternalIDResponse {
   id: string;
 
   /**
+   * Whether the top-up is active. A top-up stops being active when it is deactivated
+   * or replaced by a new top-up in the same currency.
+   */
+  active: boolean;
+
+  /**
    * The amount to increment when the threshold is reached.
    */
   amount: string;
+
+  /**
+   * The creation time of the top-up in Orb.
+   */
+  created_at: string;
 
   /**
    * The currency or custom pricing unit to use for this top-up. If this is a
@@ -401,7 +451,13 @@ export namespace TopUpCreateParams {
   }
 }
 
-export interface TopUpListParams extends PageParams {}
+export interface TopUpListParams extends PageParams {
+  /**
+   * If true, also return top-ups that were deactivated or replaced by a newer
+   * top-up.
+   */
+  include_inactive?: boolean;
+}
 
 export interface TopUpDeleteParams {
   customer_id: string;
@@ -492,7 +548,13 @@ export interface TopUpDeleteByExternalIDParams {
   external_customer_id: string;
 }
 
-export interface TopUpListByExternalIDParams extends PageParams {}
+export interface TopUpListByExternalIDParams extends PageParams {
+  /**
+   * If true, also return top-ups that were deactivated or replaced by a newer
+   * top-up.
+   */
+  include_inactive?: boolean;
+}
 
 export declare namespace TopUps {
   export {
