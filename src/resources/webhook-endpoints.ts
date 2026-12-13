@@ -15,6 +15,10 @@ export class WebhookEndpoints extends APIResource {
    * This endpoint creates a webhook endpoint and returns the secret used to sign its
    * webhook events. The secret isn't returned by any other endpoint. An account can
    * have at most 20 webhook endpoints by default.
+   *
+   * If `enabled_event_types` is omitted or null, the endpoint is subscribed to every
+   * event type available to the account when it's created. Event types Orb adds
+   * later aren't sent to it until you add them with the update endpoint.
    */
   create(body: WebhookEndpointCreateParams, options?: RequestOptions): APIPromise<WebhookEndpointWithSecret> {
     return this._client.post('/webhook_endpoints', { body, ...options });
@@ -100,8 +104,10 @@ export interface WebhookEndpoint {
   enabled: boolean;
 
   /**
-   * The webhook event types sent to this endpoint. If null, all event types are
-   * sent.
+   * The webhook event types sent to this endpoint. An endpoint created without a
+   * list is subscribed to every event type available to the account when it's
+   * created. Event types Orb adds later aren't sent to it until you add them with
+   * the update endpoint.
    */
   enabled_event_types: Array<string> | null;
 
@@ -140,8 +146,10 @@ export interface WebhookEndpointWithSecret {
   enabled: boolean;
 
   /**
-   * The webhook event types sent to this endpoint. If null, all event types are
-   * sent.
+   * The webhook event types sent to this endpoint. An endpoint created without a
+   * list is subscribed to every event type available to the account when it's
+   * created. Event types Orb adds later aren't sent to it until you add them with
+   * the update endpoint.
    */
   enabled_event_types: Array<string> | null;
 
@@ -172,8 +180,8 @@ export interface WebhookEndpointCreateParams {
   url: string;
 
   /**
-   * The webhook event types to send to this endpoint. If omitted or null, all event
-   * types are sent.
+   * The webhook event types to send to this endpoint. If omitted or null, every
+   * event type currently available to the account is sent.
    */
   enabled_event_types?: Array<string> | null;
 
@@ -186,8 +194,8 @@ export interface WebhookEndpointCreateParams {
 
 export interface WebhookEndpointUpdateParams {
   /**
-   * The webhook event types to send to this endpoint. Null sends all event types;
-   * omit to leave them unchanged.
+   * The webhook event types to send to this endpoint. Null sends every event type
+   * currently available to the account; omit to leave them unchanged.
    */
   enabled_event_types?: Array<string> | null;
 

@@ -7679,6 +7679,9 @@ export namespace InvoiceIssueFailedStandardWebhookEvent {
 
 /**
  * Issued when an invoice transitions to the "issued" state.
+ *
+ * By default, Orb doesn't send this event for an invoice with no line items, such
+ * as an invoice whose only usage prices had no usage in the period.
  */
 export interface InvoiceIssuedStandardWebhookEvent {
   /**
@@ -8214,6 +8217,9 @@ export namespace InvoiceIssuedStandardWebhookEvent {
 /**
  * A lightweight variant of invoice.issued for accounts configured to receive a
  * summarized invoice payload.
+ *
+ * By default, Orb doesn't send this event for an invoice with no line items, such
+ * as an invoice whose only usage prices had no usage in the period.
  */
 export interface InvoiceIssuedSummaryStandardWebhookEvent {
   /**
