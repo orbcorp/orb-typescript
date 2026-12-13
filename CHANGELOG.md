@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.53.0](https://github.com/orbcorp/orb-typescript/compare/v6.52.0...v6.53.0) (2026-12-13)
+
+
+### Features
+
+* **api:** add endpoints to reset customer portal and hosted invoice URLs ([de3bafd](https://github.com/orbcorp/orb-typescript/commit/de3bafd9a2b886ceab3fed4b0c54c7c633295d61))
+
 ## [6.52.0](https://github.com/orbcorp/orb-typescript/compare/v6.51.0...v6.52.0) (2026-12-11)
 
 
