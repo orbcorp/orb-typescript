@@ -1,5 +1,14 @@
 # Changelog
 
+## [6.54.0](https://github.com/orbcorp/orb-typescript/compare/v6.53.0...v6.54.0) (2026-12-14)
+
+
+### Features
+
+* **api:** Add Orb-Cache-Control header to customer credit balance alert creation ([7a823c4](https://github.com/orbcorp/orb-typescript/commit/7a823c4a531a0b2c7b905ffb43865c597503b352))
+* **api:** api update ([7a823c4](https://github.com/orbcorp/orb-typescript/commit/7a823c4a531a0b2c7b905ffb43865c597503b352))
+* **api:** api update ([5d15cec](https://github.com/orbcorp/orb-typescript/commit/5d15cec277676d757c8a9adaa8d4a28ccb0a0325))
+
 ## [6.53.0](https://github.com/orbcorp/orb-typescript/compare/v6.52.0...v6.53.0) (2026-12-13)
 
 
