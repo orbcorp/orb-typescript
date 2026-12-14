@@ -201,6 +201,29 @@ export class Customers extends APIResource {
   }
 
   /**
+   * Resets the customer's permanent portal URL. The existing `portal_url` stops
+   * working immediately and the returned customer has a new `portal_url`.
+   * Short-lived URLs created with
+   * [Create portal session](create-customer-portal-session) are not affected.
+   */
+  resetPortalURL(customerID: string, options?: RequestOptions): APIPromise<Customer> {
+    return this._client.post(path`/customers/${customerID}/reset_portal_url`, options);
+  }
+
+  /**
+   * Resets the customer's permanent portal URL. The existing `portal_url` stops
+   * working immediately and the returned customer has a new `portal_url`.
+   * Short-lived URLs created with
+   * [Create portal session](create-customer-portal-session) are not affected.
+   */
+  resetPortalURLByExternalID(externalCustomerID: string, options?: RequestOptions): APIPromise<Customer> {
+    return this._client.post(
+      path`/customers/external_customer_id/${externalCustomerID}/reset_portal_url`,
+      options,
+    );
+  }
+
+  /**
    * Sync Orb's payment methods for the customer with their gateway.
    *
    * This method can be called before taking an action that may cause the customer to

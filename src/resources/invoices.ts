@@ -366,6 +366,21 @@ export class Invoices extends APIResource {
   }
 
   /**
+   * Resets the invoice's `hosted_invoice_url`. The existing URL stops working
+   * immediately and the returned invoice has a new `hosted_invoice_url`.
+   *
+   * @example
+   * ```ts
+   * const invoice = await client.invoices.resetHostedInvoiceURL(
+   *   'invoice_id',
+   * );
+   * ```
+   */
+  resetHostedInvoiceURL(invoiceID: string, options?: RequestOptions): APIPromise<Shared.Invoice> {
+    return this._client.post(path`/invoices/${invoiceID}/reset_hosted_invoice_url`, options);
+  }
+
+  /**
    * This endpoint allows an invoice's status to be set to the `void` status. This
    * can only be done to invoices that are in the `issued` status.
    *

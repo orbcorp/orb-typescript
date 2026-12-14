@@ -410,6 +410,8 @@ Methods:
 - <code title="post /customers/external_customer_id/{external_customer_id}/portal_sessions">client.customers.<a href="./src/resources/customers/customers.ts">createPortalSessionByExternalID</a>(externalCustomerID, { ...params }) -> CustomerCreatePortalSessionByExternalIDResponse</code>
 - <code title="get /customers/{customer_id}">client.customers.<a href="./src/resources/customers/customers.ts">fetch</a>(customerID) -> Customer</code>
 - <code title="get /customers/external_customer_id/{external_customer_id}">client.customers.<a href="./src/resources/customers/customers.ts">fetchByExternalID</a>(externalCustomerID) -> Customer</code>
+- <code title="post /customers/{customer_id}/reset_portal_url">client.customers.<a href="./src/resources/customers/customers.ts">resetPortalURL</a>(customerID) -> Customer</code>
+- <code title="post /customers/external_customer_id/{external_customer_id}/reset_portal_url">client.customers.<a href="./src/resources/customers/customers.ts">resetPortalURLByExternalID</a>(externalCustomerID) -> Customer</code>
 - <code title="post /customers/{customer_id}/sync_payment_methods_from_gateway">client.customers.<a href="./src/resources/customers/customers.ts">syncPaymentMethodsFromGateway</a>(customerID) -> void</code>
 - <code title="post /customers/external_customer_id/{external_customer_id}/sync_payment_methods_from_gateway">client.customers.<a href="./src/resources/customers/customers.ts">syncPaymentMethodsFromGatewayByExternalCustomerID</a>(externalCustomerID) -> void</code>
 - <code title="put /customers/external_customer_id/{external_customer_id}">client.customers.<a href="./src/resources/customers/customers.ts">updateByExternalID</a>(id, { ...params }) -> Customer</code>
@@ -594,6 +596,7 @@ Methods:
 - <code title="post /invoices/{invoice_id}/pay">client.invoices.<a href="./src/resources/invoices.ts">pay</a>(invoiceID, { ...params }) -> Invoice</code>
 - <code title="post /invoices/{invoice_id}/regenerate_invoice_pdf">client.invoices.<a href="./src/resources/invoices.ts">regenerateInvoicePdf</a>(invoiceID) -> Invoice</code>
 - <code title="post /invoices/{invoice_id}/regenerate_receipt_pdf">client.invoices.<a href="./src/resources/invoices.ts">regenerateReceiptPdf</a>(invoiceID) -> Invoice</code>
+- <code title="post /invoices/{invoice_id}/reset_hosted_invoice_url">client.invoices.<a href="./src/resources/invoices.ts">resetHostedInvoiceURL</a>(invoiceID) -> Invoice</code>
 - <code title="post /invoices/{invoice_id}/void">client.invoices.<a href="./src/resources/invoices.ts">void</a>(invoiceID) -> Invoice</code>
 
 # Items

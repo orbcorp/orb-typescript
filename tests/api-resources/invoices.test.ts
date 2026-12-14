@@ -328,6 +328,17 @@ describe('resource invoices', () => {
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
+  test('resetHostedInvoiceURL', async () => {
+    const responsePromise = client.invoices.resetHostedInvoiceURL('invoice_id');
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
   test('void', async () => {
     const responsePromise = client.invoices.void('invoice_id');
     const rawResponse = await responsePromise.asResponse();

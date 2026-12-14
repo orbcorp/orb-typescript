@@ -180,6 +180,28 @@ describe('resource customers', () => {
     expect(dataAndResponse.response).toBe(rawResponse);
   });
 
+  test('resetPortalURL', async () => {
+    const responsePromise = client.customers.resetPortalURL('customer_id');
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('resetPortalURLByExternalID', async () => {
+    const responsePromise = client.customers.resetPortalURLByExternalID('external_customer_id');
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
   test('syncPaymentMethodsFromGateway', async () => {
     const responsePromise = client.customers.syncPaymentMethodsFromGateway('customer_id');
     const rawResponse = await responsePromise.asResponse();
