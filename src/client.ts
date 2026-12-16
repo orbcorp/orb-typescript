@@ -361,11 +361,16 @@ import {
 } from './internal/utils/log';
 import { isEmptyObj } from './internal/utils/values';
 
+export type ApiKeySetter = () => string | Promise<string>;
+
 export interface ClientOptions {
   /**
    * Defaults to process.env['ORB_API_KEY'].
+   *
+   * Pass a function instead of a string to send a short-lived token, such as a
+   * workload identity token. The client calls it before every request, including retries.
    */
-  apiKey?: string | undefined;
+  apiKey?: string | ApiKeySetter | undefined;
 
   /**
    * Defaults to process.env['ORB_WEBHOOK_SECRET'].
@@ -445,7 +450,7 @@ export interface ClientOptions {
  * API Client for interfacing with the Orb API.
  */
 export class Orb {
-  apiKey: string;
+  apiKey: string | ApiKeySetter;
   webhookSecret: string | null;
 
   baseURL: string;
@@ -562,7 +567,14 @@ export class Orb {
   }
 
   protected async authHeaders(opts: FinalRequestOptions): Promise<NullableHeaders | undefined> {
-    return buildHeaders([{ Authorization: `Bearer ${this.apiKey}` }]);
+    let apiKey = this.apiKey;
+    if (typeof apiKey === 'function') {
+      apiKey = await apiKey();
+      if (!apiKey || typeof apiKey !== 'string') {
+        throw new Errors.OrbError('The apiKey function must return a non-empty string.');
+      }
+    }
+    return buildHeaders([{ Authorization: `Bearer ${apiKey}` }]);
   }
 
   protected stringifyQuery(query: object | Record<string, unknown>): string {
