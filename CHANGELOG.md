@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.54.1](https://github.com/orbcorp/orb-typescript/compare/v6.54.0...v6.54.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **api:** Clarify customer deletion blocked by issued invoices in live mode only ([3fc819b](https://github.com/orbcorp/orb-typescript/commit/3fc819bf7a2a43928ff2c795c62278a04fc261b2))
+
 ## [6.54.0](https://github.com/orbcorp/orb-typescript/compare/v6.53.0...v6.54.0) (2026-12-14)
 
 
