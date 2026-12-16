@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.55.0](https://github.com/orbcorp/orb-typescript/compare/v6.54.1...v6.55.0) (2026-12-16)
+
+
+### Features
+
+* **client:** accept a function for apiKey ([c9938c6](https://github.com/orbcorp/orb-typescript/commit/c9938c6e8c477dd6586f8805e9bd2d3741eae543))
+
 ## [6.54.1](https://github.com/orbcorp/orb-typescript/compare/v6.54.0...v6.54.1) (2026-12-16)
 
 
