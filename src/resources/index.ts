@@ -279,7 +279,6 @@ export {
   type InvoiceDunningScheduleResetWebhookEvent,
   type InvoiceDunningScheduleStepExecutedWebhookEvent,
   type InvoiceEditedWebhookEvent,
-  type InvoiceInvoiceDateElapsedWebhookEvent,
   type InvoiceIssueFailedWebhookEvent,
   type InvoiceIssuedWebhookEvent,
   type InvoiceIssuedSummaryWebhookEvent,

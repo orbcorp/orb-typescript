@@ -46,7 +46,6 @@ import {
   InvoiceDunningScheduleResetStandardWebhookEvent,
   InvoiceDunningScheduleStepExecutedStandardWebhookEvent,
   InvoiceEditedStandardWebhookEvent,
-  InvoiceInvoiceDateElapsedStandardWebhookEvent,
   InvoiceIssueFailedStandardWebhookEvent,
   InvoiceIssuedStandardWebhookEvent,
   InvoiceIssuedSummaryStandardWebhookEvent,
@@ -3895,54 +3894,6 @@ export namespace InvoiceEditedWebhookEvent {
         }
       }
     }
-  }
-}
-
-/**
- * Issued when an invoice's invoice date has elapsed.
- */
-export interface InvoiceInvoiceDateElapsedWebhookEvent {
-  /**
-   * The ID of this webhook event.
-   */
-  id: string;
-
-  /**
-   * The time at which this event was created, to the second.
-   */
-  created_at: string;
-
-  invoice: InvoiceInvoiceDateElapsedWebhookEvent.Invoice;
-
-  /**
-   * The serialization style this payload was rendered in, as configured on the
-   * endpoint.
-   */
-  payload_style: 'expanded' | 'standard';
-
-  properties: InvoiceInvoiceDateElapsedWebhookEvent.Properties;
-
-  /**
-   * The event this payload describes.
-   */
-  type: 'invoice.invoice_date_elapsed';
-}
-
-export namespace InvoiceInvoiceDateElapsedWebhookEvent {
-  export interface Invoice {
-    id: string;
-
-    customer: Shared.CustomerMinified;
-
-    invoice_number: string;
-
-    status: 'issued' | 'paid' | 'synced' | 'void' | 'draft';
-
-    subscription: Shared.SubscriptionMinified | null;
-  }
-
-  export interface Properties {
-    invoice_date: string;
   }
 }
 
@@ -8906,7 +8857,6 @@ export type UnwrapWebhookEvent =
   | InvoiceDunningScheduleResetWebhookEvent
   | InvoiceDunningScheduleStepExecutedWebhookEvent
   | InvoiceEditedWebhookEvent
-  | InvoiceInvoiceDateElapsedWebhookEvent
   | InvoiceIssueFailedWebhookEvent
   | InvoiceIssuedWebhookEvent
   | InvoiceIssuedSummaryWebhookEvent
@@ -8992,7 +8942,6 @@ export declare namespace Webhooks {
     type InvoiceDunningScheduleResetWebhookEvent as InvoiceDunningScheduleResetWebhookEvent,
     type InvoiceDunningScheduleStepExecutedWebhookEvent as InvoiceDunningScheduleStepExecutedWebhookEvent,
     type InvoiceEditedWebhookEvent as InvoiceEditedWebhookEvent,
-    type InvoiceInvoiceDateElapsedWebhookEvent as InvoiceInvoiceDateElapsedWebhookEvent,
     type InvoiceIssueFailedWebhookEvent as InvoiceIssueFailedWebhookEvent,
     type InvoiceIssuedWebhookEvent as InvoiceIssuedWebhookEvent,
     type InvoiceIssuedSummaryWebhookEvent as InvoiceIssuedSummaryWebhookEvent,
@@ -9078,7 +9027,6 @@ export declare namespace Webhooks {
     type InvoiceDunningScheduleResetStandardWebhookEvent as InvoiceDunningScheduleResetStandardWebhookEvent,
     type InvoiceDunningScheduleStepExecutedStandardWebhookEvent as InvoiceDunningScheduleStepExecutedStandardWebhookEvent,
     type InvoiceEditedStandardWebhookEvent as InvoiceEditedStandardWebhookEvent,
-    type InvoiceInvoiceDateElapsedStandardWebhookEvent as InvoiceInvoiceDateElapsedStandardWebhookEvent,
     type InvoiceIssueFailedStandardWebhookEvent as InvoiceIssueFailedStandardWebhookEvent,
     type InvoiceIssuedStandardWebhookEvent as InvoiceIssuedStandardWebhookEvent,
     type InvoiceIssuedSummaryStandardWebhookEvent as InvoiceIssuedSummaryStandardWebhookEvent,

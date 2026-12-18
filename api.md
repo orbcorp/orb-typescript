@@ -168,7 +168,6 @@ Types:
 - <code><a href="./src/resources/webhooks/webhooks.ts">InvoiceDunningScheduleResetWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks/webhooks.ts">InvoiceDunningScheduleStepExecutedWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks/webhooks.ts">InvoiceEditedWebhookEvent</a></code>
-- <code><a href="./src/resources/webhooks/webhooks.ts">InvoiceInvoiceDateElapsedWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks/webhooks.ts">InvoiceIssueFailedWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks/webhooks.ts">InvoiceIssuedWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks/webhooks.ts">InvoiceIssuedSummaryWebhookEvent</a></code>
@@ -259,7 +258,6 @@ Types:
 - <code><a href="./src/resources/webhooks/standard.ts">InvoiceDunningScheduleResetStandardWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks/standard.ts">InvoiceDunningScheduleStepExecutedStandardWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks/standard.ts">InvoiceEditedStandardWebhookEvent</a></code>
-- <code><a href="./src/resources/webhooks/standard.ts">InvoiceInvoiceDateElapsedStandardWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks/standard.ts">InvoiceIssueFailedStandardWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks/standard.ts">InvoiceIssuedStandardWebhookEvent</a></code>
 - <code><a href="./src/resources/webhooks/standard.ts">InvoiceIssuedSummaryStandardWebhookEvent</a></code>
