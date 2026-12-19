@@ -592,6 +592,16 @@ export interface Customer {
   default_payment_method?: Customer.DefaultPaymentMethod | null;
 
   /**
+   * Settings Orb passes to a third-party invoicing provider (currently Stripe
+   * Invoicing) when it creates this customer's invoices there. Only used when the
+   * customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+   * issued through Orb Invoicing. Applies to invoices synced after it's set. To
+   * limit the payment methods Orb uses when it collects payment itself, use
+   * `payment_configuration`.
+   */
+  invoicing_provider_configuration?: Customer.InvoicingProviderConfiguration | null;
+
+  /**
    * Payment configuration for the customer, applicable when using Orb Invoicing with
    * a supported payment provider such as Stripe.
    */
@@ -669,6 +679,74 @@ export namespace Customer {
      * has been removed.
      */
     provider_type: string | null;
+  }
+
+  /**
+   * Settings Orb passes to a third-party invoicing provider (currently Stripe
+   * Invoicing) when it creates this customer's invoices there. Only used when the
+   * customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+   * issued through Orb Invoicing. Applies to invoices synced after it's set. To
+   * limit the payment methods Orb uses when it collects payment itself, use
+   * `payment_configuration`.
+   */
+  export interface InvoicingProviderConfiguration {
+    /**
+     * Settings for each third-party invoicing provider. Each provider can appear at
+     * most once.
+     */
+    invoicing_providers?: Array<InvoicingProviderConfiguration.InvoicingProvider>;
+  }
+
+  export namespace InvoicingProviderConfiguration {
+    /**
+     * Settings for one third-party invoicing provider. A setting left null isn't sent,
+     * so the provider's own default applies.
+     */
+    export interface InvoicingProvider {
+      /**
+       * The third-party invoicing provider these settings are for. `stripe` is Stripe
+       * Invoicing.
+       */
+      provider_type: 'stripe';
+
+      /**
+       * Up to 4 name-value pairs shown on the Stripe invoice. When unset, Stripe adds
+       * the Stripe customer's default custom fields; an empty list sends none.
+       */
+      custom_fields?: Array<InvoicingProvider.CustomField> | null;
+
+      /**
+       * Footer text shown on the Stripe invoice.
+       */
+      footer?: string | null;
+
+      /**
+       * Stripe payment method types offered on the invoice, sent as
+       * `payment_settings.payment_method_types`. Not sent when Stripe charges the
+       * invoice automatically.
+       */
+      payment_method_types?: Array<string> | null;
+
+      /**
+       * ID of the Stripe invoice rendering template to use, sent as
+       * `rendering.template`.
+       */
+      rendering_template?: string | null;
+    }
+
+    export namespace InvoicingProvider {
+      export interface CustomField {
+        /**
+         * The custom field's label, up to 40 characters.
+         */
+        name: string;
+
+        /**
+         * The custom field's value, up to 140 characters.
+         */
+        value: string;
+      }
+    }
   }
 
   /**
@@ -862,6 +940,16 @@ export interface CustomerCreateParams {
    * The hierarchical relationships for this customer.
    */
   hierarchy?: CustomerHierarchyConfig | null;
+
+  /**
+   * Settings Orb passes to a third-party invoicing provider (currently Stripe
+   * Invoicing) when it creates this customer's invoices there. Only used when the
+   * customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+   * issued through Orb Invoicing. Applies to invoices synced after it's set. To
+   * limit the payment methods Orb uses when it collects payment itself, use
+   * `payment_configuration`.
+   */
+  invoicing_provider_configuration?: CustomerCreateParams.InvoicingProviderConfiguration | null;
 
   /**
    * User-specified key/value pairs for the resource. Individual keys can be removed
@@ -1080,6 +1168,74 @@ export interface CustomerCreateParams {
 
 export namespace CustomerCreateParams {
   /**
+   * Settings Orb passes to a third-party invoicing provider (currently Stripe
+   * Invoicing) when it creates this customer's invoices there. Only used when the
+   * customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+   * issued through Orb Invoicing. Applies to invoices synced after it's set. To
+   * limit the payment methods Orb uses when it collects payment itself, use
+   * `payment_configuration`.
+   */
+  export interface InvoicingProviderConfiguration {
+    /**
+     * Settings for each third-party invoicing provider. Each provider can appear at
+     * most once.
+     */
+    invoicing_providers?: Array<InvoicingProviderConfiguration.InvoicingProvider>;
+  }
+
+  export namespace InvoicingProviderConfiguration {
+    /**
+     * Settings for one third-party invoicing provider. A setting left null isn't sent,
+     * so the provider's own default applies.
+     */
+    export interface InvoicingProvider {
+      /**
+       * The third-party invoicing provider these settings are for. `stripe` is Stripe
+       * Invoicing.
+       */
+      provider_type: 'stripe';
+
+      /**
+       * Up to 4 name-value pairs shown on the Stripe invoice. When unset, Stripe adds
+       * the Stripe customer's default custom fields; an empty list sends none.
+       */
+      custom_fields?: Array<InvoicingProvider.CustomField> | null;
+
+      /**
+       * Footer text shown on the Stripe invoice.
+       */
+      footer?: string | null;
+
+      /**
+       * Stripe payment method types offered on the invoice, sent as
+       * `payment_settings.payment_method_types`. Not sent when Stripe charges the
+       * invoice automatically.
+       */
+      payment_method_types?: Array<string> | null;
+
+      /**
+       * ID of the Stripe invoice rendering template to use, sent as
+       * `rendering.template`.
+       */
+      rendering_template?: string | null;
+    }
+
+    export namespace InvoicingProvider {
+      export interface CustomField {
+        /**
+         * The custom field's label, up to 40 characters.
+         */
+        name: string;
+
+        /**
+         * The custom field's value, up to 140 characters.
+         */
+        value: string;
+      }
+    }
+  }
+
+  /**
    * Payment configuration for the customer, applicable when using Orb Invoicing with
    * a supported payment provider such as Stripe.
    */
@@ -1219,6 +1375,17 @@ export interface CustomerUpdateParams {
    * The hierarchical relationships for this customer.
    */
   hierarchy?: CustomerHierarchyConfig | null;
+
+  /**
+   * Settings Orb passes to a third-party invoicing provider (currently Stripe
+   * Invoicing) when it creates this customer's invoices there. Only used when the
+   * customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+   * issued through Orb Invoicing. Applies to invoices synced after it's set. To
+   * limit the payment methods Orb uses when it collects payment itself, use
+   * `payment_configuration`. Replaces the customer's current invoicing provider
+   * configuration; pass `null` to clear it.
+   */
+  invoicing_provider_configuration?: CustomerUpdateParams.InvoicingProviderConfiguration | null;
 
   /**
    * User-specified key/value pairs for the resource. Individual keys can be removed
@@ -1439,6 +1606,75 @@ export interface CustomerUpdateParams {
 
 export namespace CustomerUpdateParams {
   /**
+   * Settings Orb passes to a third-party invoicing provider (currently Stripe
+   * Invoicing) when it creates this customer's invoices there. Only used when the
+   * customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+   * issued through Orb Invoicing. Applies to invoices synced after it's set. To
+   * limit the payment methods Orb uses when it collects payment itself, use
+   * `payment_configuration`. Replaces the customer's current invoicing provider
+   * configuration; pass `null` to clear it.
+   */
+  export interface InvoicingProviderConfiguration {
+    /**
+     * Settings for each third-party invoicing provider. Each provider can appear at
+     * most once.
+     */
+    invoicing_providers?: Array<InvoicingProviderConfiguration.InvoicingProvider>;
+  }
+
+  export namespace InvoicingProviderConfiguration {
+    /**
+     * Settings for one third-party invoicing provider. A setting left null isn't sent,
+     * so the provider's own default applies.
+     */
+    export interface InvoicingProvider {
+      /**
+       * The third-party invoicing provider these settings are for. `stripe` is Stripe
+       * Invoicing.
+       */
+      provider_type: 'stripe';
+
+      /**
+       * Up to 4 name-value pairs shown on the Stripe invoice. When unset, Stripe adds
+       * the Stripe customer's default custom fields; an empty list sends none.
+       */
+      custom_fields?: Array<InvoicingProvider.CustomField> | null;
+
+      /**
+       * Footer text shown on the Stripe invoice.
+       */
+      footer?: string | null;
+
+      /**
+       * Stripe payment method types offered on the invoice, sent as
+       * `payment_settings.payment_method_types`. Not sent when Stripe charges the
+       * invoice automatically.
+       */
+      payment_method_types?: Array<string> | null;
+
+      /**
+       * ID of the Stripe invoice rendering template to use, sent as
+       * `rendering.template`.
+       */
+      rendering_template?: string | null;
+    }
+
+    export namespace InvoicingProvider {
+      export interface CustomField {
+        /**
+         * The custom field's label, up to 40 characters.
+         */
+        name: string;
+
+        /**
+         * The custom field's value, up to 140 characters.
+         */
+        value: string;
+      }
+    }
+  }
+
+  /**
    * Payment configuration for the customer, applicable when using Orb Invoicing with
    * a supported payment provider such as Stripe.
    */
@@ -1620,6 +1856,17 @@ export interface CustomerUpdateByExternalIDParams {
    * The hierarchical relationships for this customer.
    */
   hierarchy?: CustomerHierarchyConfig | null;
+
+  /**
+   * Settings Orb passes to a third-party invoicing provider (currently Stripe
+   * Invoicing) when it creates this customer's invoices there. Only used when the
+   * customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+   * issued through Orb Invoicing. Applies to invoices synced after it's set. To
+   * limit the payment methods Orb uses when it collects payment itself, use
+   * `payment_configuration`. Replaces the customer's current invoicing provider
+   * configuration; pass `null` to clear it.
+   */
+  invoicing_provider_configuration?: CustomerUpdateByExternalIDParams.InvoicingProviderConfiguration | null;
 
   /**
    * User-specified key/value pairs for the resource. Individual keys can be removed
@@ -1839,6 +2086,75 @@ export interface CustomerUpdateByExternalIDParams {
 }
 
 export namespace CustomerUpdateByExternalIDParams {
+  /**
+   * Settings Orb passes to a third-party invoicing provider (currently Stripe
+   * Invoicing) when it creates this customer's invoices there. Only used when the
+   * customer's `payment_provider` is `stripe_invoice`; it has no effect on invoices
+   * issued through Orb Invoicing. Applies to invoices synced after it's set. To
+   * limit the payment methods Orb uses when it collects payment itself, use
+   * `payment_configuration`. Replaces the customer's current invoicing provider
+   * configuration; pass `null` to clear it.
+   */
+  export interface InvoicingProviderConfiguration {
+    /**
+     * Settings for each third-party invoicing provider. Each provider can appear at
+     * most once.
+     */
+    invoicing_providers?: Array<InvoicingProviderConfiguration.InvoicingProvider>;
+  }
+
+  export namespace InvoicingProviderConfiguration {
+    /**
+     * Settings for one third-party invoicing provider. A setting left null isn't sent,
+     * so the provider's own default applies.
+     */
+    export interface InvoicingProvider {
+      /**
+       * The third-party invoicing provider these settings are for. `stripe` is Stripe
+       * Invoicing.
+       */
+      provider_type: 'stripe';
+
+      /**
+       * Up to 4 name-value pairs shown on the Stripe invoice. When unset, Stripe adds
+       * the Stripe customer's default custom fields; an empty list sends none.
+       */
+      custom_fields?: Array<InvoicingProvider.CustomField> | null;
+
+      /**
+       * Footer text shown on the Stripe invoice.
+       */
+      footer?: string | null;
+
+      /**
+       * Stripe payment method types offered on the invoice, sent as
+       * `payment_settings.payment_method_types`. Not sent when Stripe charges the
+       * invoice automatically.
+       */
+      payment_method_types?: Array<string> | null;
+
+      /**
+       * ID of the Stripe invoice rendering template to use, sent as
+       * `rendering.template`.
+       */
+      rendering_template?: string | null;
+    }
+
+    export namespace InvoicingProvider {
+      export interface CustomField {
+        /**
+         * The custom field's label, up to 40 characters.
+         */
+        name: string;
+
+        /**
+         * The custom field's value, up to 140 characters.
+         */
+        value: string;
+      }
+    }
+  }
+
   /**
    * Payment configuration for the customer, applicable when using Orb Invoicing with
    * a supported payment provider such as Stripe.

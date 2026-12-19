@@ -43,6 +43,17 @@ describe('resource customers', () => {
       email_delivery: true,
       external_customer_id: 'external_customer_id',
       hierarchy: { child_customer_ids: ['string'], parent_customer_id: 'parent_customer_id' },
+      invoicing_provider_configuration: {
+        invoicing_providers: [
+          {
+            provider_type: 'stripe',
+            custom_fields: [{ name: 'x', value: 'x' }],
+            footer: 'x',
+            payment_method_types: ['string'],
+            rendering_template: 'x',
+          },
+        ],
+      },
       metadata: { foo: 'string' },
       payment_configuration: {
         payment_providers: [
