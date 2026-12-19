@@ -1486,6 +1486,12 @@ export interface InvoiceIssueSummaryResponse {
    * false otherwise.
    */
   will_auto_issue: boolean;
+
+  /**
+   * The date tax is calculated as of, when it differs from the invoice date. `null`
+   * means the invoice date.
+   */
+  tax_date?: string | null;
 }
 
 export namespace InvoiceIssueSummaryResponse {
@@ -1980,6 +1986,12 @@ export interface InvoiceListSummaryResponse {
    * false otherwise.
    */
   will_auto_issue: boolean;
+
+  /**
+   * The date tax is calculated as of, when it differs from the invoice date. `null`
+   * means the invoice date.
+   */
+  tax_date?: string | null;
 }
 
 export namespace InvoiceListSummaryResponse {
@@ -2209,6 +2221,12 @@ export interface InvoiceCreateParams {
   net_terms?: number | null;
 
   /**
+   * The date tax is calculated as of, when it should differ from the invoice date.
+   * Only for customers whose tax provider accepts a tax date.
+   */
+  tax_date?: string | null;
+
+  /**
    * When true, auto-issues the invoice on the invoice date. If the invoice date is
    * today's date or earlier, the invoice will be issued upon creation. When false,
    * the resulting invoice will require manual review to issue. Defaults to false.
@@ -2284,6 +2302,13 @@ export interface InvoiceUpdateParams {
    * you want to set a custom due date.
    */
   net_terms?: number | null;
+
+  /**
+   * The date tax is calculated as of, when it should differ from the invoice date.
+   * `null` clears it. Can only be modified on draft invoices whose tax provider
+   * accepts a tax date.
+   */
+  tax_date?: string | null;
 }
 
 export interface InvoiceListParams extends PageParams {
@@ -2321,9 +2346,11 @@ export interface InvoiceListParams extends PageParams {
   external_customer_id?: string | null;
 
   /**
-   * Whether to return line items with a quantity of zero. When omitted, Orb returns
-   * every line item. A line item that is grouped as part of a line item minimum is
-   * always returned; an invoice-level minimum does not exempt it.
+   * Whether to return line items with a quantity of zero. When omitted, Orb follows
+   * the account's invoice setting for hiding zero-quantity line items, and returns
+   * every line item if that setting is off. A line item that is grouped as part of a
+   * line item minimum is always returned; an invoice-level minimum does not exempt
+   * it.
    */
   include_zero_quantity_line_items?: boolean | null;
 
@@ -2348,9 +2375,11 @@ export interface InvoiceDeleteLineItemParams {
 
 export interface InvoiceFetchParams {
   /**
-   * Whether to return line items with a quantity of zero. When omitted, Orb returns
-   * every line item. A line item that is grouped as part of a line item minimum is
-   * always returned; an invoice-level minimum does not exempt it.
+   * Whether to return line items with a quantity of zero. When omitted, Orb follows
+   * the account's invoice setting for hiding zero-quantity line items, and returns
+   * every line item if that setting is off. A line item that is grouped as part of a
+   * line item minimum is always returned; an invoice-level minimum does not exempt
+   * it.
    */
   include_zero_quantity_line_items?: boolean | null;
 }
@@ -2359,9 +2388,11 @@ export interface InvoiceFetchUpcomingParams {
   subscription_id: string;
 
   /**
-   * Whether to return line items with a quantity of zero. When omitted, Orb returns
-   * every line item. A line item that is grouped as part of a line item minimum is
-   * always returned; an invoice-level minimum does not exempt it.
+   * Whether to return line items with a quantity of zero. When omitted, Orb follows
+   * the account's invoice setting for hiding zero-quantity line items, and returns
+   * every line item if that setting is off. A line item that is grouped as part of a
+   * line item minimum is always returned; an invoice-level minimum does not exempt
+   * it.
    */
   include_zero_quantity_line_items?: boolean | null;
 }

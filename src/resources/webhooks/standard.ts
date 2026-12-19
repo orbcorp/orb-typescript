@@ -3166,6 +3166,12 @@ export namespace InvoiceAccountingSyncFailedStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {
@@ -3730,6 +3736,12 @@ export namespace InvoiceAccountingSyncSucceededStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {
@@ -4422,6 +4434,12 @@ export namespace InvoiceDunningScheduleCreatedStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {
@@ -4994,6 +5012,12 @@ export namespace InvoiceDunningScheduleEndedStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {
@@ -5564,6 +5588,12 @@ export namespace InvoiceDunningScheduleResetStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {
@@ -6146,6 +6176,12 @@ export namespace InvoiceDunningScheduleStepExecutedStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {
@@ -6700,6 +6736,12 @@ export namespace InvoiceEditedStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {
@@ -7477,6 +7519,12 @@ export namespace InvoiceIssueFailedStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {
@@ -8014,6 +8062,12 @@ export namespace InvoiceIssuedStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {
@@ -8552,6 +8606,12 @@ export namespace InvoiceIssuedSummaryStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {
@@ -9086,6 +9146,12 @@ export namespace InvoiceManuallyMarkedAsPaidStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {
@@ -9624,6 +9690,12 @@ export namespace InvoiceManuallyMarkedAsVoidStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {
@@ -10155,6 +10227,12 @@ export namespace InvoicePaymentFailedStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {
@@ -10693,6 +10771,12 @@ export namespace InvoicePaymentProcessingStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {
@@ -11233,6 +11317,12 @@ export namespace InvoicePaymentSucceededStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {
@@ -11776,6 +11866,12 @@ export namespace InvoiceSyncFailedStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {
@@ -12312,6 +12408,12 @@ export namespace InvoiceSyncSucceededStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {
@@ -12848,6 +12950,12 @@ export namespace InvoiceUndoMarkAsPaidStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {
@@ -14061,6 +14169,12 @@ export namespace SalesOrderAccountingSyncFailedStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {
@@ -14625,6 +14739,12 @@ export namespace SalesOrderAccountingSyncSucceededStandardWebhookEvent {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace Invoice {

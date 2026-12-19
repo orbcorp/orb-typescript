@@ -739,6 +739,12 @@ export namespace ChangedSubscriptionResources {
      * false otherwise.
      */
     will_auto_issue: boolean;
+
+    /**
+     * The date tax is calculated as of, when it differs from the invoice date. `null`
+     * means the invoice date.
+     */
+    tax_date?: string | null;
   }
 
   export namespace CreatedInvoice {
@@ -2227,6 +2233,12 @@ export interface Invoice {
    * false otherwise.
    */
   will_auto_issue: boolean;
+
+  /**
+   * The date tax is calculated as of, when it differs from the invoice date. `null`
+   * means the invoice date.
+   */
+  tax_date?: string | null;
 }
 
 export namespace Invoice {

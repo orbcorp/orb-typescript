@@ -74,6 +74,7 @@ describe('resource invoices', () => {
       memo: 'An optional memo for my invoice.',
       metadata: { foo: 'string' },
       net_terms: 0,
+      tax_date: '2026-12-01',
       will_auto_issue: false,
     });
   });
