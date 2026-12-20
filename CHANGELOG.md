@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.56.0](https://github.com/orbcorp/orb-typescript/compare/v6.55.0...v6.56.0) (2026-12-20)
+
+
+### Features
+
+* **api:** api update ([c3cb3a8](https://github.com/orbcorp/orb-typescript/commit/c3cb3a8aa310ab51074432166b97992393de102a))
+
 ## [6.55.0](https://github.com/orbcorp/orb-typescript/compare/v6.54.1...v6.55.0) (2026-12-16)
 
 
