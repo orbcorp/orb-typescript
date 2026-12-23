@@ -144,7 +144,8 @@ export namespace Item {
       | 'avalara'
       | 'anrok'
       | 'numeral'
-      | 'stripe_tax';
+      | 'stripe_tax'
+      | 'taxwire';
 
     /**
      * The identifier of this item in the external system.
@@ -198,7 +199,8 @@ export namespace ItemUpdateParams {
       | 'avalara'
       | 'anrok'
       | 'numeral'
-      | 'stripe_tax';
+      | 'stripe_tax'
+      | 'taxwire';
 
     /**
      * The identifier of this item in the external system.

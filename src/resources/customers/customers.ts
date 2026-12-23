@@ -989,6 +989,7 @@ export interface CustomerCreateParams {
     | CustomerCreateParams.NewNumeralConfiguration
     | CustomerCreateParams.NewAnrokConfiguration
     | CustomerCreateParams.NewStripeTaxConfiguration
+    | CustomerCreateParams.NewTaxwireConfiguration
     | null;
 
   /**
@@ -1300,6 +1301,18 @@ export namespace CustomerCreateParams {
      */
     automatic_tax_enabled?: boolean | null;
   }
+
+  export interface NewTaxwireConfiguration {
+    tax_exempt: boolean;
+
+    tax_provider: 'taxwire';
+
+    /**
+     * Whether to automatically calculate tax for this customer. When null, inherits
+     * from account-level setting. When true or false, overrides the account setting.
+     */
+    automatic_tax_enabled?: boolean | null;
+  }
 }
 
 export interface CustomerUpdateParams {
@@ -1434,6 +1447,7 @@ export interface CustomerUpdateParams {
     | CustomerUpdateParams.NewNumeralConfiguration
     | CustomerUpdateParams.NewAnrokConfiguration
     | CustomerUpdateParams.NewStripeTaxConfiguration
+    | CustomerUpdateParams.NewTaxwireConfiguration
     | null;
 
   /**
@@ -1739,6 +1753,18 @@ export namespace CustomerUpdateParams {
      */
     automatic_tax_enabled?: boolean | null;
   }
+
+  export interface NewTaxwireConfiguration {
+    tax_exempt: boolean;
+
+    tax_provider: 'taxwire';
+
+    /**
+     * Whether to automatically calculate tax for this customer. When null, inherits
+     * from account-level setting. When true or false, overrides the account setting.
+     */
+    automatic_tax_enabled?: boolean | null;
+  }
 }
 
 export interface CustomerListParams extends PageParams {
@@ -1915,6 +1941,7 @@ export interface CustomerUpdateByExternalIDParams {
     | CustomerUpdateByExternalIDParams.NewNumeralConfiguration
     | CustomerUpdateByExternalIDParams.NewAnrokConfiguration
     | CustomerUpdateByExternalIDParams.NewStripeTaxConfiguration
+    | CustomerUpdateByExternalIDParams.NewTaxwireConfiguration
     | null;
 
   /**
@@ -2213,6 +2240,18 @@ export namespace CustomerUpdateByExternalIDParams {
     tax_exempt: boolean;
 
     tax_provider: 'stripe';
+
+    /**
+     * Whether to automatically calculate tax for this customer. When null, inherits
+     * from account-level setting. When true or false, overrides the account setting.
+     */
+    automatic_tax_enabled?: boolean | null;
+  }
+
+  export interface NewTaxwireConfiguration {
+    tax_exempt: boolean;
+
+    tax_provider: 'taxwire';
 
     /**
      * Whether to automatically calculate tax for this customer. When null, inherits
