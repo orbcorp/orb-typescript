@@ -7864,7 +7864,9 @@ export namespace SubscriptionPlanVersionChangeScheduledWebhookEvent {
 }
 
 /**
- * Issued when a subscription plan version has changed.
+ * Issued when a subscription's plan version has changed. A plan migration may move
+ * subscriptions that have no customizations without issuing this event for each
+ * one; use `plan.migration_completed` to learn that such a migration has finished.
  */
 export interface SubscriptionPlanVersionChangedWebhookEvent {
   /**
