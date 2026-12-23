@@ -5071,9 +5071,6 @@ export interface PaymentMethodCreatedWebhookEvent {
   /**
    * A payment method represents a customer's stored payment instrument held with an
    * external payment provider (such as Adyen or Stripe).
-   *
-   * The serialization is intentionally minimal for now; provider-pulled details
-   * (e.g. card display metadata) will be added over time.
    */
   payment_method: PaymentMethodCreatedWebhookEvent.PaymentMethod;
 
@@ -5089,9 +5086,6 @@ export namespace PaymentMethodCreatedWebhookEvent {
   /**
    * A payment method represents a customer's stored payment instrument held with an
    * external payment provider (such as Adyen or Stripe).
-   *
-   * The serialization is intentionally minimal for now; provider-pulled details
-   * (e.g. card display metadata) will be added over time.
    */
   export interface PaymentMethod {
     /**
@@ -5157,9 +5151,6 @@ export interface PaymentMethodDeletedWebhookEvent {
   /**
    * A payment method represents a customer's stored payment instrument held with an
    * external payment provider (such as Adyen or Stripe).
-   *
-   * The serialization is intentionally minimal for now; provider-pulled details
-   * (e.g. card display metadata) will be added over time.
    */
   payment_method: PaymentMethodDeletedWebhookEvent.PaymentMethod;
 
@@ -5175,9 +5166,6 @@ export namespace PaymentMethodDeletedWebhookEvent {
   /**
    * A payment method represents a customer's stored payment instrument held with an
    * external payment provider (such as Adyen or Stripe).
-   *
-   * The serialization is intentionally minimal for now; provider-pulled details
-   * (e.g. card display metadata) will be added over time.
    */
   export interface PaymentMethod {
     /**
