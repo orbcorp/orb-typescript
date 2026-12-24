@@ -1,5 +1,14 @@
 # Changelog
 
+## [6.57.0](https://github.com/orbcorp/orb-typescript/compare/v6.56.0...v6.57.0) (2026-12-24)
+
+
+### Features
+
+* **api:** add payment method create, list, and delete endpoints ([a0a3c7b](https://github.com/orbcorp/orb-typescript/commit/a0a3c7b606a6677ae2958c5efb5ab4553b9856ea))
+* **api:** api update ([9358f07](https://github.com/orbcorp/orb-typescript/commit/9358f07fcb0ee214132efdebee51ee6ca1f0a6ca))
+* **api:** api update ([5fe652c](https://github.com/orbcorp/orb-typescript/commit/5fe652c57a3ed86d6df81723b6b0b13561735778))
+
 ## [6.56.0](https://github.com/orbcorp/orb-typescript/compare/v6.55.0...v6.56.0) (2026-12-20)
 
 
