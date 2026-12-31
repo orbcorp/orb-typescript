@@ -106,6 +106,13 @@ export interface Coupon {
    */
   archived_at: string | null;
 
+  /**
+   * The currency or custom pricing unit of an amount discount coupon. The coupon can
+   * only be redeemed on subscriptions invoiced in it. `null` for percentage discount
+   * coupons.
+   */
+  currency: string | null;
+
   discount: Shared.PercentageDiscount | Shared.AmountDiscount;
 
   /**
@@ -163,6 +170,12 @@ export namespace CouponCreateParams {
     amount_discount: string;
 
     discount_type: 'amount';
+
+    /**
+     * An ISO 4217 currency string for the discount amount. The coupon can only be
+     * redeemed on subscriptions invoiced in this currency.
+     */
+    currency?: string;
   }
 }
 
